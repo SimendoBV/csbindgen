@@ -98,7 +98,9 @@ fn collect_using_types(
     aliases: &AliasMap,
     rust_type: &RustType,
 ) {
-    if let type_meta::TypeKind::Option(o) = &rust_type.type_kind {
+    if let type_meta::TypeKind::Option(o) | type_meta::TypeKind::Pointer(_, o) =
+        &rust_type.type_kind
+    {
         collect_using_types(using_types, aliases, o);
     } else if let type_meta::TypeKind::Function(parameters, return_type) = &rust_type.type_kind {
         if let Some(x) = &return_type {
@@ -123,7 +125,9 @@ fn collect_field_types(
     struct_type_normalized: &String,
     rust_type: &RustType,
 ) {
-    if let type_meta::TypeKind::Option(o) = &rust_type.type_kind {
+    if let type_meta::TypeKind::Option(o) | type_meta::TypeKind::Pointer(_, o) =
+        &rust_type.type_kind
+    {
         collect_field_types(field_map, aliases, struct_type_normalized, o);
     } else if let type_meta::TypeKind::Function(parameters, return_type) = &rust_type.type_kind {
         if let Some(x) = &return_type {
