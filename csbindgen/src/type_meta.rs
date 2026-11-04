@@ -500,6 +500,12 @@ pub fn build_method_delegate(
                         p.name.clone()
                     };
 
+                    let cs = if cs == "bool" {
+                        "[MarshalAs(UnmanagedType.U1)] bool".to_string()
+                    } else {
+                        cs
+                    };
+
                     format!("{} {}", cs, escape_csharp_name(parameter_name.as_str()))
                 })
                 .collect::<Vec<_>>()

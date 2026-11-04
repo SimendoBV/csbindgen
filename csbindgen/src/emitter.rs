@@ -365,6 +365,9 @@ pub fn emit_csharp(
     for delegate in delegate_list {
         delegate_list_string
             .push_str("        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]\n");
+        if delegate.starts_with("delegate bool ") {
+            delegate_list_string.push_str("        [return: MarshalAs(UnmanagedType.U1)]\n");
+        }
         delegate_list_string.push_str(format!("        {accessibility} {delegate};\n\n").as_str());
     }
 
